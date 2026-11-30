@@ -1,42 +1,18 @@
-# DocBook Templates
+# DocBook templates for OASIS editors.
 
-This repository manages stylesheets for producting OASIS work products from DocBook XML source files. 
+This repository manages templates for producing OASIS work products from DocBook XML source files. 
 
-These stylesheets produce HTML deliverables and, with access to appropriate formatting tools, can be used to produce PDF deliverables.
+The associated stylesheets produce HTML deliverables and, with access to appropriate formatting tools, can be used to produce PDF deliverables. See the [OASIS DocBook Resources](https://github.com/oasis-editorial-resources/docbook-resources) git repository for the stylesheets used to produce the template results. When that git repository is a sibling of this git repository, then the template results here can be recreated locally.
 
-In late 2026 this library was refactored to remove the browser-based XML rendering paths based on the web browsers phasing out support for XSLT. Should they change, this can be reintroduced into this library.
+In late 2026 that stylesheet library was refactored to remove the browser-based XML rendering paths based on the web browsers phasing out support for XSLT. Should the browsers change, this can be reintroduced into that library.
 
-There are multiple layouts but new projects should use the latest layout, which at this time is the 2025 layout. This layout is the same for both specifications and notes. Legacy layout stylesheets exist in the directory but should not be used. Please use only the stylesheets documented here.
+There are multiple layouts but new projects should use the latest layout, which at this time is the 2025 layout. This layout is the same for both specifications and notes. Legacy layout stylesheets exist in the directory but should not be used. Please use only the stylesheets documented in the stylesheet repository.
 
 ## Starter templates
 
 Two starter templates are found at [template/spec-docbook-template.xml](template/spec-docbook-template.xml) and [template/note-docbook-template.xml](template/note-docbook-template.xml). These are rendered at [template/spec-docbook-template.html](template/spec-docbook-template.html) and [template/note-docbook-template.html](template/note-docbook-template.html).
 
 Documentation about the use of DocBook is found at [oasis-specification.html](oasis-specification.html). It does not include the details in this README regarding the names and locations of files.
-
-## Validation
-
-There are two steps for validation: the madatory DocBook schemas and an optional stylesheet checking a set of writing rules adopted by the UBL TC for documents that offer reliable navigation properties and limited content rules.
-
-By choice an older DocBook 4.5 DTD is used in this publishing system because there are no requirements for the OASIS layouts that need any features beyond this version. Moreover, some committees have legacy documents that were written when this version was current. Of course, with stylesheets, the new layouts are accommodated without needing to change the XML.
-
-Use the [DocBook V4.5 DTD](docbook/docbookx.dtd) for document structure validation.
-
-Optionally use the [OASIS Committee stylesheet](oasis-spec-note.xsl) based on the [OASIS Committee Schematron](oasis-spec-note.sch) for validating document writing rules.
-
-## Layout stylesheets
-
-[stylesheets/oasis-2025-spec-note-html.xsl](stylesheets/oasis-2025-spec-note-html.xsl) for HTML OASIS 2025 layout
-
-[stylesheets/oasis-2025-spec-note-fo-a4.xsl](stylesheets/oasis-2025-spec-note-fo-a4.xsl) for XSL-FO A4 OASIS 2025 layout
-
-[stylesheets/oasis-2025-spec-note-fo-us.xsl](stylesheets/oasis-2025-spec-note-fo-us.xsl) for XSL-FO US-letter OASIS 2025 layout
-
-Note that the XSL-FO stylesheets produce only the XSL-FO and it is up to the committee to produce the PDF files from the XSL-FO output files.
-
-Note also that this stylesheet library does not include ISO Directives Part 2 layouts for PDF.
-
-Please see the section below regarding the online SaaS publishing service for comments regarding PDF production.
 
 ## Maintainers
 
