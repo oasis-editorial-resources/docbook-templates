@@ -1,0 +1,8 @@
+*.fo
+*.pdf
+*.validation.txt
+*.rules.txt
+.DS_Store
+*-pub.zip
+*.realta.zip
+*.realta.txt

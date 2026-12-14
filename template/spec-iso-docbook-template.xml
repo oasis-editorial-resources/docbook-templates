@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OASIS DocBook XML starter template:
+    Standards Track Work Product for co-publication by OASIS and ISO/IEC
+    (for example, an OASIS Standard submitted to ISO/IEC JTC 1 as a PAS)
+
+  One source produces the OASIS publication (HTML and PDF in the OASIS 2025
+  layout) and the ISO/IEC publication (NISO STS distilled from this
+  DocBook by the Réalta service and published in the ISO/IEC Directives
+  Part 2 layout). The arrangement follows the OASIS UBL TC hub document,
+  https://github.com/oasis-tcs/ubl/blob/ubl-2.6/UBL.xml
+
+  Use the plain specification template when no ISO/IEC publication is
+  planned. The rules particular to co-publication are listed in
+  ISO-COPUBLICATION.md in this repository; the most important are:
+  - condition="oasis" content is only for OASIS, condition="sts" content is
+    only for ISO/IEC, and content without condition= is for both
+  - the introduction is <section role="intro"> and holds the terms
+    (role="terms") and the symbols and abbreviated terms (role="symbols")
+  - the other top-level sections have no role= attribute
+  - references are in <appendix id="A-REFERENCES"> in sections with
+    role="norm-refs" and role="non-norm-refs"
+  - OASIS-only appendices come after all the others
+
+  Everything in {curly braces} is a placeholder to be replaced.
+  Comments starting with "TEMPLATE:" are guidance to be removed.
+-->
+<!DOCTYPE article
+  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+         "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"
+[
+<!ENTITY tc        "{tc-shortname}">
+<!ENTITY wp        "{wp-abbrev}">
+<!ENTITY version   "1.0">
+<!ENTITY stage     "csd01">
+<!ENTITY stagetext "Committee Specification Draft 01">
+<!--TEMPLATE: only the first declaration of an entity is used, so the
+    declarations for other stages can be kept below the active one -->
+<!ENTITY stagetext "Committee Specification 01">
+<!ENTITY stagetext "OASIS Standard">
+<!ENTITY title     "{Specification Title} Version &version;">
+<!ENTITY pubdate   "{DD Month YYYY}">
+<!ENTITY year      "{YYYY}">
+<!ENTITY name      "&wp;-v&version;-&stage;">
+<!ENTITY this-loc
+  "https://docs.oasis-open.org/&tc;/&wp;/v&version;/&stage;">
+<!ENTITY latest-loc
+  "https://docs.oasis-open.org/&tc;/&wp;/v&version;">
+<!--ISO/IEC properties-->
+<!ENTITY isonumber "{NNNNN}">
+<!--TEMPLATE: the ISO stage of the document, e.g. WD, CD, DIS, FDIS, IS-->
+<!ENTITY isostage  "WD">
+<!ENTITY isoyear   "{YYYY}">
+<!ENTITY pubdate-iso "{YYYY-MM-DD}">
+<!ENTITY reldate-iso "{YYYY-MM}">
+]>
+<article status="&stagetext;" conformance="ids quotes eBuzzwords">
+  <articleinfo>
+    <title>&title;</title>
+    <productname>&wp;</productname>
+    <productnumber>v&version;-&stage;</productnumber>
+    <releaseinfo role="track">Standards Track Work Product</releaseinfo>
+    <releaseinfo role="OASIS-specification-this-authoritative" lang="none">&this-loc;/&name;.html</releaseinfo>
+    <releaseinfo role="OASIS-specification-this" lang="none">&this-loc;/&name;.pdf</releaseinfo>
+    <releaseinfo role="OASIS-specification-this" lang="none">&this-loc;/&name;.xml</releaseinfo>
+    <releaseinfo role="OASIS-specification-previous-draft" lang="none">N/A</releaseinfo>
+    <releaseinfo role="OASIS-specification-latest-authoritative" lang="none">&latest-loc;/&wp;-v&version;.html</releaseinfo>
+    <releaseinfo role="OASIS-specification-latest" lang="none">&latest-loc;/&wp;-v&version;.pdf</releaseinfo>
+    <releaseinfo role="OASIS-specification-latest" lang="none">&latest-loc;/&wp;-v&version;.xml</releaseinfo>
+    <releaseinfo role="committee"><ulink
+        url="https://www.oasis-open.org/committees/&tc;/"
+        conformance="skip">OASIS {official name of technical committee} TC</ulink></releaseinfo>
+    <authorgroup>
+      <othercredit>
+        <firstname>Mary</firstname>
+        <surname>Baker</surname>
+        <affiliation><orgname>{Another Corporation}</orgname></affiliation>
+        <email>mary.baker@example.com</email>
+      </othercredit>
+      <editor>
+        <firstname>Jane</firstname>
+        <surname>Doe</surname>
+        <affiliation><orgname>{Example Corporation}</orgname></affiliation>
+        <email>jane.doe@example.com</email>
+      </editor>
+    </authorgroup>
+    <pubdate>&pubdate;</pubdate>
+    <abstract>
+      <para>{This specification defines ...}</para>
+    </abstract>
+    <legalnotice role="citation">
+      <title>Citation format</title>
+      <para>When referencing this document, the following citation format
+        should be used:</para>
+      <bibliolist>
+        <bibliomixed conformance="skip"><abbrev>&wp;-v&version;</abbrev>
+          <citetitle>&title;</citetitle>. Edited by Jane Doe. &pubdate;.
+          <releaseinfo>OASIS &stagetext;.</releaseinfo>
+          <bibliomisc>[Online]. Available: <ulink
+              url="&this-loc;/&name;.html">&this-loc;/&name;.html</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
+    </legalnotice>
+    <legalnotice role="notices">
+      <title>License, document status, and notices</title>
+      <para>Copyright &#xa9; OASIS Open &year;. All Rights Reserved.</para>
+      <para>This document was last revised or approved by the OASIS
+        {official name of technical committee} TC on the above date. The
+        level of approval is also listed above. Check the
+        &#x201c;Latest stage&#x201d; location noted above for possible later
+        revisions of this document. Any other numbered versions and other
+        technical work produced by the Technical Committee (TC) are listed
+        at <ulink
+          url="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=&tc;#technical"
+          conformance="skip">the TC&#x2019;s publications page</ulink>.</para>
+      <para>TC members should send comments on this document to the
+        TC&#x2019;s email list. Others should send comments to the
+        TC&#x2019;s public comment list, after subscribing to it by following
+        the instructions at the <ulink
+          url="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=&tc;"
+          conformance="skip">TC&#x2019;s comments page</ulink>.</para>
+      <para>This document is provided under the {Non-Assertion | RF on
+        Limited Terms | RF on RAND Terms | RAND} Mode of the <ulink
+          url="https://www.oasis-open.org/policies-guidelines/ipr/"
+          conformance="skip">OASIS IPR Policy</ulink>, the mode chosen when
+        the Technical Committee was established. For information on whether
+        any patents have been disclosed that may be essential to
+        implementing this document, and any offers of patent licensing
+        terms, please refer to the Intellectual Property Rights section of
+        the <ulink url="https://www.oasis-open.org/committees/&tc;/ipr.php"
+          conformance="skip">TC&#x2019;s web page</ulink>.</para>
+      <para>Distributed under the terms of the <ulink
+          url="https://www.oasis-open.org/policies-guidelines/ipr/"
+          conformance="skip">OASIS IPR Policy</ulink>. For complete
+        copyright information please see the full Notices in <xref
+          linkend="A-NOTICES"/>.</para>
+    </legalnotice>
+
+    <!--=================================================================
+        ISO/IEC metadata: not rendered by the OASIS stylesheets; mapped by
+        the Réalta service into the <iso-meta> of the NISO STS document.
+        Once any of these is present, the writing rules (publish.sh -w)
+        require the identification items needed for the ISO cover page.
+        ================================================================-->
+    <!--TEMPLATE: the title in parts: introductory, main (and optionally
+        complementary with role="compl"), and full; repeat with lang= for
+        each language of the title, e.g. lang="fr" -->
+    <othername role="intro">Information technology</othername>
+    <othername role="main">{Specification Title} Version&#xa0;&version;</othername>
+    <othername role="full">Information technology &#x2014; {Specification Title} Version&#xa0;&version;</othername>
+    <othername lang="fr" role="intro">Technologies de l&#x2019;information</othername>
+    <othername lang="fr" role="main">{Titre de la spécification} version&#xa0;&version;</othername>
+    <othername lang="fr" role="full">Technologies de l&#x2019;information &#x2014; {Titre de la spécification} version&#xa0;&version;</othername>
+    <!--document identification (<doc-ident>)-->
+    <releaseinfo role="doc-sdo">ISO/IEC</releaseinfo>
+    <releaseinfo role="doc-proj-id">ISO/IEC &isonumber;</releaseinfo>
+    <releaseinfo role="doc-language">en</releaseinfo>
+    <releaseinfo role="doc-release-version">&isostage;</releaseinfo>
+    <!--standard identification (<std-ident>); add std-part-number for a
+        multi-part standard -->
+    <releaseinfo role="std-originator">ISO/IEC</releaseinfo>
+    <releaseinfo role="std-doc-type">&isostage;</releaseinfo>
+    <releaseinfo role="std-doc-number">&isonumber;</releaseinfo>
+    <releaseinfo role="std-edition">{1}</releaseinfo>
+    <releaseinfo role="std-version">&pubdate;</releaseinfo>
+    <!--references to the standard and to this document-->
+    <releaseinfo role="std-ref-dated">ISO/IEC &isonumber;:&isoyear;</releaseinfo>
+    <releaseinfo role="std-ref-undated">ISO/IEC &isonumber;</releaseinfo>
+    <releaseinfo role="doc-ref">ISO/IEC &isonumber;:&isoyear;(en)</releaseinfo>
+    <releaseinfo role="content-language">en</releaseinfo>
+    <!--TEMPLATE: when the date is known, also give it as an xs:date in
+        conformance= (e.g. conformance="2027-03-31"), which becomes the
+        iso-8601-date= attribute of the STS element -->
+    <releaseinfo role="pub-date">&pubdate-iso;</releaseinfo>
+    <releaseinfo role="release-date">&reldate-iso;</releaseinfo>
+    <releaseinfo role="comm-ref">ISO/IEC JTC 1</releaseinfo>
+    <releaseinfo role="secretariat">{ANSI}</releaseinfo>
+    <releaseinfo role="ics">{35.240.63}</releaseinfo>
+    <releaseinfo role="page-count">{x}</releaseinfo>
+    <copyright condition="sts">
+      <year>&isoyear;</year>
+      <holder>ISO/IEC</holder>
+      <holder role="copyright-statement">All rights reserved.</holder>
+    </copyright>
+    <legalnotice role="foreword" condition="sts">
+      <title>Foreword</title>
+      <para>ISO (the International Organization for Standardization) and IEC
+        (the International Electrotechnical Commission) form the specialized
+        system for worldwide standardization. {Remainder of the Foreword as
+        required by the ISO/IEC Directives, Part 2, including the history
+        of the document and its relationship to the OASIS Standard.}</para>
+    </legalnotice>
+    <legalnotice role="scope" condition="sts">
+      <title>Scope</title>
+      <para>This document specifies {the ISO/IEC scope statement, written
+        per the ISO/IEC Directives, Part 2}.</para>
+    </legalnotice>
+  </articleinfo>
+
+  <!--TEMPLATE: the introduction; for ISO/IEC its subsections without a
+      role become the Introduction (clause 0) and its role="terms" section
+      becomes clause 3, after the Scope (clause 1, from the legalnotice
+      above) and the Normative references (clause 2, from A-REFERENCES)-->
+  <section id="S-INTRODUCTION" role="intro">
+    <title>Introduction</title>
+    <section id="S-SCOPE" condition="oasis">
+      <title>Scope</title>
+      <para>{The OASIS scope of this document; for ISO/IEC the Scope is the
+        legalnotice with role="scope".}</para>
+    </section>
+    <section id="S-OVERVIEW">
+      <title>Overview</title>
+      <para>{Introductory text for both publications.}</para>
+    </section>
+    <!--TEMPLATE: a title can differ between the publications by using
+        alternative phrases; the identifier rule uses the "oasis" phrase -->
+    <section id="S-TERMINOLOGY" role="terms" conformance="skip">
+      <title><phrase condition="oasis">Terminology</phrase><phrase
+          condition="sts">Terms and definitions</phrase></title>
+      <para condition="sts">For the purposes of this document, the following
+        terms and definitions apply.</para>
+      <para condition="sts">ISO and IEC maintain terminology databases for
+        use in standardization at the following addresses:</para>
+      <itemizedlist condition="sts">
+        <listitem>
+          <para>ISO Online browsing platform: available at <ulink
+              url="https://www.iso.org/obp"/></para>
+        </listitem>
+        <listitem>
+          <para>IEC Electropedia: available at <ulink
+              url="https://www.electropedia.org/"/></para>
+        </listitem>
+      </itemizedlist>
+      <section id="S-TERMS-AND-DEFINITIONS">
+        <title>Terms and Definitions</title>
+        <!--TEMPLATE: each entry becomes a TBX terminological entry: the
+            first paragraph is the definition (lower case, no article, no
+            full stop), a <note> titled "Note 1 to entry:" follows; the
+            term role="partOfSpeech" gives the part of speech -->
+        <variablelist>
+          <varlistentry id="term-document">
+            <term><emphasis role="bold">document</emphasis></term>
+            <term role="partOfSpeech">noun</term>
+            <listitem>
+              <para>{definition of the term}</para>
+              <note>
+                <title>Note 1 to entry:</title>
+                <para>{Additional information about the term.}</para>
+              </note>
+            </listitem>
+          </varlistentry>
+          <varlistentry id="term-instance">
+            <term><emphasis role="bold">instance</emphasis></term>
+            <term role="partOfSpeech">noun</term>
+            <listitem>
+              <para>{definition that may use another term such as <xref
+                  linkend="term-document"/>}</para>
+            </listitem>
+          </varlistentry>
+        </variablelist>
+      </section>
+      <section id="S-VERBAL-FORMS">
+        <title>Verbal Forms</title>
+        <para>Within the normative text of this specification, the terms
+          &#x201c;shall&#x201d;, &#x201c;shall not&#x201d;,
+          &#x201c;should&#x201d;, &#x201c;should not&#x201d;, and
+          &#x201c;may&#x201d; are to be interpreted as described in <xref
+            linkend="isoiec-directives"/>.</para>
+      </section>
+      <section id="S-SYMBOLS-AND-ABBREVIATED-TERMS" role="symbols">
+        <title>Symbols and Abbreviated Terms</title>
+        <informaltable frame="none">
+          <tgroup cols="2">
+            <colspec colwidth="20*"/>
+            <colspec colwidth="80*"/>
+            <tbody>
+              <row>
+                <entry><emphasis role="bold">STS</emphasis></entry>
+                <entry><para>Standards Tag Suite</para></entry>
+              </row>
+              <row>
+                <entry><emphasis role="bold">XML</emphasis></entry>
+                <entry><para>Extensible Markup Language</para></entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </informaltable>
+      </section>
+    </section>
+  </section>
+
+  <!--TEMPLATE: the clauses of the body; top-level sections other than the
+      introduction have no role= attribute -->
+  <section id="S-MAIN-CLAUSE">
+    <title>{Main Clause}</title>
+    <section id="S-FIGURES-AND-TABLES">
+      <title>Figures and Tables</title>
+      <para>Figures and tables are numbered in each publication, as in
+        <xref linkend="F-PUBLISHING-FLOW"/> and <xref
+          linkend="T-SAMPLE-TABLE"/>. The image with
+        <literal>role="html"</literal> is used in HTML, and the one with
+        <literal>role="pdf"</literal> in the OASIS and ISO/IEC PDFs.</para>
+      <figure id="F-PUBLISHING-FLOW">
+        <title>Publishing flow</title>
+        <mediaobject>
+          <imageobject role="html">
+            <imagedata fileref="images/example-diagram.svg" format="SVG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <imageobject role="pdf">
+            <imagedata fileref="images/example-diagram.png" format="PNG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <textobject>
+            <phrase>DocBook XML is validated against the DTD, optionally
+              checked against the writing rules, and transformed by XSLT
+              into HTML and into XSL-FO from which PDF is
+              formatted.</phrase>
+          </textobject>
+        </mediaobject>
+      </figure>
+      <table id="T-SAMPLE-TABLE" frame="all">
+        <title>Sample table</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="3*"/>
+          <thead>
+            <row><entry>Name</entry><entry>Description</entry></row>
+          </thead>
+          <tbody>
+            <row><entry>AB</entry><entry>First row.</entry></row>
+            <row><entry namest="c1" nameend="c2">A cell spanning both
+              columns; for ISO/IEC the colspec elements need
+              colnum= for the span to be computed.</entry></row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section id="S-NOTES-AND-EXAMPLES">
+      <title>Notes and Examples</title>
+      <para>A shall statement in normative text: an instance
+        <emphasis>shall</emphasis> be valid against the schema.</para>
+      <note>
+        <para>A note becomes an ISO/IEC &#x201c;NOTE&#x201d;.</para>
+      </note>
+      <note role="example">
+        <para>A note with <literal>role="example"</literal> becomes an
+          ISO/IEC &#x201c;EXAMPLE&#x201d;.</para>
+      </note>
+    </section>
+  </section>
+
+  <section id="S-CONFORMANCE">
+    <title>Conformance</title>
+    <para>{The numbered conformance clauses.}</para>
+  </section>
+
+  <!--TEMPLATE: for ISO/IEC this appendix is not an annex: the normative
+      references become clause 2 and the non-normative references become
+      the Bibliography; the abbreviations are OASIS only, as ISO/IEC
+      references are numbered -->
+  <appendix id="A-REFERENCES" conformance="skip">
+    <title>References</title>
+    <para condition="oasis">This appendix contains the normative and
+      informative references that are used in this document.</para>
+    <section id="S-NORMATIVE-REFERENCES" role="norm-refs">
+      <title>Normative References</title>
+      <para condition="oasis">The following documents are referenced in
+        such a way that some or all of their content constitutes
+        requirements of this document.</para>
+      <bibliolist>
+        <bibliomixed id="isoiec-directives"><abbrev
+            condition="oasis">ISO/IEC Directives</abbrev>
+          <citetitle>ISO/IEC Directives, Part 2: Principles and rules for
+            the structure and drafting of ISO and IEC
+            documents</citetitle>. <bibliomisc><ulink
+              url="https://www.iso.org/sites/directives/current/part2/index.xhtml"
+              >https://www.iso.org/sites/directives/current/part2/index.xhtml</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
+    </section>
+    <section id="S-NON-NORMATIVE-REFERENCES" role="non-norm-refs">
+      <title><phrase condition="oasis">Non-normative References</phrase><phrase
+          condition="sts">Bibliography</phrase></title>
+      <para condition="oasis">The following referenced documents are not
+        required for the application of this document but may assist the
+        reader with regard to a particular subject area.</para>
+      <bibliolist>
+        <bibliomixed id="niso-sts"><abbrev condition="oasis">NISO STS</abbrev>
+          <citetitle>ANSI/NISO Z39.102-2017, STS: Standards Tag
+            Suite</citetitle>. <bibliomisc><ulink
+              url="https://www.niso.org/publications/z39102-2017-sts"
+              >https://www.niso.org/publications/z39102-2017-sts</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
+    </section>
+  </appendix>
+
+  <appendix id="A-ADDITIONAL-ANNEX" role="normative">
+    <title>{Additional Annex}</title>
+    <para>{Content of an annex in both publications. The <xref
+        linkend="niso-sts"/> reference is cited here.}</para>
+  </appendix>
+
+  <!--TEMPLATE: OASIS-only appendices come last, so that they do not
+      disturb the lettering of the ISO/IEC annexes -->
+  <appendix id="A-ACKNOWLEDGMENTS" role="non-normative" condition="oasis">
+    <title>Acknowledgments</title>
+    <para>{Leadership, special thanks, and participants.}</para>
+  </appendix>
+
+  <appendix id="A-REVISION-HISTORY" role="non-normative" condition="oasis">
+    <title>Revision History</title>
+    <para>
+      <revhistory>
+        <revision>
+          <revnumber>&stage;</revnumber>
+          <date>{YYYY-MM-DD}</date>
+          <revremark>{Summary of the revision}</revremark>
+        </revision>
+      </revhistory>
+    </para>
+  </appendix>
+
+  <appendix id="A-NOTICES" condition="oasis">
+    <title>Notices</title>
+    <para>Copyright &#xa9; OASIS Open &year;. All Rights Reserved.</para>
+    <para>{The full OASIS notices, as in the specification template.}</para>
+  </appendix>
+</article>

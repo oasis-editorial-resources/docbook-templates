@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OASIS DocBook XML starter template:
+    Technical Report (TR) - articles, research and technical reports
+    published by OASIS through a Technical Committee
+
+  Content follows the OASIS "Technical Report" master template (master
+  version 1.01) listed at https://docs.oasis-open.org/templates/
+  as far as the OASIS 2025 DocBook layout supports it. That master also
+  prescribes a two-column page, IEEE-style heading labels ("1.", "A.",
+  "1)"), "Fig." captions and Roman-numbered tables, none of which the 2025
+  layout produces; the content and metadata here are what distinguish a
+  Technical Report.
+
+  A Technical Report is the work of its authors: it has authors rather
+  than editors, keywords, no stage locations, and is not adopted under the
+  OASIS rules for approving standards and specifications (see Notices).
+
+  Publish with ../publish.sh (requires the docbook-resources repository
+  as a sibling of the docbook-templates repository).
+
+  Everything in {curly braces} is a placeholder to be replaced.
+  Comments starting with "TEMPLATE:" are guidance to be removed.
+-->
+<!DOCTYPE article
+  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+         "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"
+[
+<!ENTITY tc        "{tc-shortname}">
+<!ENTITY tcname    "OASIS {official name of technical committee} TC">
+<!ENTITY wp        "{tr-abbrev}">
+<!ENTITY title     "{Title of the Technical Report}">
+<!ENTITY pubdate   "{DD Month YYYY}">
+<!ENTITY year      "{YYYY}">
+
+<!--MathML support (remove if no equations are used)-->
+<!ENTITY % MATHML.prefixed "INCLUDE">
+<!ENTITY % MATHML.prefix "mml">
+<!ENTITY % equation.content "(alt?, (graphic+|mediaobject+|mml:math))">
+<!ENTITY % inlineequation.content
+                "(alt?, (inlinegraphic+|inlinemediaobject+|mml:math))">
+<!ENTITY % mathml PUBLIC "-//W3C//DTD MathML 2.0//EN"
+           "http://www.w3.org/Math/DTD/mathml2/mathml2.dtd">
+%mathml;
+]>
+<article status="Technical Report" conformance="ids quotes eBuzzwords">
+  <articleinfo>
+    <title>&title;</title>
+    <subtitle>{Subtitle if needed}</subtitle>
+    <productname>&wp;</productname>
+    <productnumber>&pubdate;</productnumber>
+    <releaseinfo role="track">Technical Report</releaseinfo>
+    <!--TEMPLATE: no "OASIS-specification-this/previous/latest"
+        locations; add them only if TC Administration assigns them -->
+    <releaseinfo role="committee"><ulink
+        url="https://www.oasis-open.org/committees/&tc;/"
+        conformance="skip">&tcname;</ulink></releaseinfo>
+    <authorgroup>
+      <!--TEMPLATE: <author> elements are listed under "Authors"; the
+          layout shows the organization only, so include the country in
+          the organization name; an ORCID can be given as <contrib> -->
+      <author>
+        <firstname>{First}</firstname>
+        <surname>{Author}</surname>
+        <contrib>ORCID {0000-0000-0000-0000}</contrib>
+        <affiliation><orgname>{Affiliation}, {Country}</orgname></affiliation>
+        <email>first.author@example.com</email>
+      </author>
+      <author>
+        <firstname>{Second}</firstname>
+        <surname>{Author}</surname>
+        <affiliation><orgname>{Affiliation}, {Country}</orgname></affiliation>
+        <email>second.author@example.com</email>
+      </author>
+    </authorgroup>
+    <!--TEMPLATE: at most six keywords, alphabetical, comma separated-->
+    <releaseinfo role="subject-keywords">{keyword 1}, {keyword 2},
+      {keyword 3}</releaseinfo>
+    <pubdate>&pubdate;</pubdate>
+    <copyright>
+      <year>&year;</year>
+      <holder>the Authors listed above</holder>
+      <holder>OASIS Open</holder>
+    </copyright>
+    <abstract>
+      <para>{A single paragraph of 100 to 300 words that is a stand-alone
+        reflection of the content found in the rest of the
+        document.}</para>
+    </abstract>
+    <legalnotice role="notices">
+      <title>Notices</title>
+      <para>Copyright &#xa9; the Authors listed above and OASIS Open
+        &year;. All Rights Reserved.</para>
+      <para>This document was approved for publication by the &tcname;
+        and is the work of the Authors, and is offered for informational
+        purposes. It has not been adopted or licensed under the OASIS
+        rules for approving standards and specifications. OASIS takes no
+        position regarding the validity or scope of any intellectual
+        property or other rights that might be claimed to pertain to its
+        subject matter, nor has it made any effort to identify any such
+        rights.</para>
+      <para>This document and the information contained herein is provided
+        on an &#x201c;AS IS&#x201d; basis and OASIS DISCLAIMS ALL
+        WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY
+        WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE
+        ANY OWNERSHIP RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY
+        OR FITNESS FOR A PARTICULAR PURPOSE. OASIS AND ITS MEMBERS WILL NOT
+        BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL
+        DAMAGES ARISING OUT OF ANY USE OF THIS DOCUMENT OR ANY PART
+        THEREOF.</para>
+    </legalnotice>
+  </articleinfo>
+
+  <section id="S-INTRODUCTION">
+    <title>Introduction</title>
+    <para>{Introduce the subject of the report.}<footnote>
+        <para>{A footnote on first use may acknowledge sponsors of the
+          work and financial support, for example &#x201c;This work was
+          supported in part by XYZ under Grant 987654321.&#x201d;}</para>
+      </footnote> Before submitting the report for publication, remove all
+      template text.</para>
+    <para>References are numbered in the IEEE style, as in <xref
+        linkend="ref-ieee"/>, by giving each bibliographic entry a numeric
+      <literal>&lt;abbrev&gt;</literal>.</para>
+  </section>
+
+  <section id="S-BODY-OF-THE-REPORT">
+    <title>{Body of the Report}</title>
+    <section id="S-FIGURES">
+      <title>Figures</title>
+      <para>Every figure is referenced in the text, preferably before it
+        appears, as with <xref linkend="F-PUBLISHING-FLOW"/>. Graphics are
+        at least 300&#xa0;dpi, and line art at least 600&#xa0;dpi, when
+        provided as raster images; vector SVG avoids the question.</para>
+      <figure id="F-PUBLISHING-FLOW">
+        <title>Publishing flow</title>
+        <mediaobject>
+          <imageobject role="html">
+            <imagedata fileref="images/example-diagram.svg" format="SVG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <imageobject role="pdf">
+            <imagedata fileref="images/example-diagram.png" format="PNG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <textobject>
+            <phrase>DocBook XML is validated against the DTD, optionally
+              checked against the writing rules, and transformed by XSLT
+              into HTML and into XSL-FO from which PDF is
+              formatted.</phrase>
+          </textobject>
+        </mediaobject>
+      </figure>
+      <figure id="F-SAMPLE-PHOTOGRAPH">
+        <title>Sample photograph</title>
+        <mediaobject>
+          <imageobject>
+            <imagedata fileref="images/example-photo.jpg" format="JPG"
+              width="60mm" align="center"/>
+          </imageobject>
+          <textobject>
+            <phrase>Autumn foliage in red, orange, yellow and green.</phrase>
+          </textobject>
+        </mediaobject>
+      </figure>
+    </section>
+    <section id="S-TABLES">
+      <title>Tables</title>
+      <para><xref linkend="T-THIS-IS-A-SAMPLE-OF-A-TABLE-TITLE"/> presents sample data.</para>
+      <table id="T-THIS-IS-A-SAMPLE-OF-A-TABLE-TITLE" frame="all">
+        <title>This is a Sample of a Table Title</title>
+        <tgroup cols="6" colsep="1" rowsep="1" align="center">
+          <colspec colname="c1" align="left"/>
+          <thead>
+            <row><entry>Name</entry><entry>#1</entry><entry>#2</entry>
+              <entry>#3</entry><entry>#4</entry><entry>#5</entry></row>
+          </thead>
+          <tbody>
+            <row><entry>AB</entry><entry>3</entry><entry>3</entry>
+              <entry>6</entry><entry>11</entry><entry>9</entry></row>
+            <row><entry>BC</entry><entry>7</entry><entry>7</entry>
+              <entry>4</entry><entry>12</entry><entry>9</entry></row>
+            <row><entry>CD</entry><entry>10</entry><entry>3</entry>
+              <entry>3</entry><entry>9</entry><entry>7</entry></row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section id="S-EQUATIONS-AND-LISTINGS">
+      <title>Equations and Listings</title>
+      <para>Equations are numbered and their symbols defined before they
+        appear, as in <xref linkend="Q-SAMPLE-EQUATION"/>; algorithms and
+        code are numbered and titled, as in <xref
+          linkend="E-SAMPLE-LISTING"/>.</para>
+      <equation id="Q-SAMPLE-EQUATION">
+        <title>Sample equation</title>
+        <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          display="block">
+          <mml:mrow>
+            <mml:msub><mml:mi>C</mml:mi><mml:mtext>t</mml:mtext></mml:msub>
+            <mml:mo>=</mml:mo>
+            <mml:mfrac><mml:mi>M</mml:mi><mml:mi>F</mml:mi></mml:mfrac>
+          </mml:mrow>
+        </mml:math>
+      </equation>
+      <example id="E-SAMPLE-LISTING">
+        <title>Sample listing</title>
+        <programlisting><![CDATA[for each document d in collection
+    validate(d)
+    publish(d)]]></programlisting>
+      </example>
+    </section>
+  </section>
+
+  <section id="S-CONCLUSIONS">
+    <title>Conclusions</title>
+    <para>{A conclusion may review the main points of the report but does
+      not replicate the abstract.}</para>
+  </section>
+
+  <!--TEMPLATE: the acknowledgement is a single unnumbered paragraph-->
+  <ackno>{All special acknowledgements needed for this publication.}</ackno>
+
+  <bibliography id="B-REFERENCES">
+    <title>References</title>
+    <bibliomixed id="ref-ieee"><abbrev>1</abbrev>IEEE,
+      <citetitle>IEEE Reference Guide</citetitle>. <bibliomisc>[Online].
+        Available: <ulink
+          url="https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf"
+          >https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf</ulink></bibliomisc></bibliomixed>
+  </bibliography>
+
+  <appendix id="A-ANNEX-TITLE" role="normative">
+    <title>{Annex Title}</title>
+    <para>{An annex is required to be part of the document; annexes appear
+      before any appendixes.}</para>
+  </appendix>
+
+  <appendix id="A-APPENDIX-TITLE" role="informative">
+    <title>{Appendix Title}</title>
+    <para>{An appendix is supplemental information.}</para>
+  </appendix>
+</article>

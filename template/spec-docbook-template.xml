@@ -1,443 +1,778 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- 
-For use when a committee document points at the OASIS web site for publishing:
-<?xml-stylesheet type="text/xsl" 
-href="http://docs.oasis-open.org/templates/DocBook/docbook-templates/stylesheets/oasis-specification-html.xsl"?>
-<!DOCTYPE article
-  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-         "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" 
-           "http://www.w3.org/Math/DTD/mathml2/mathml2.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OASIS DocBook XML starter template:
+    Standards Track Work Products - Committee Specification Draft (CSD),
+    Committee Specification (CS) and OASIS Standard (OS)
 
-For use when a committee document points to an embedded installation of DocBook
-(note the instructions for embedding DocBook requires pruning some directories
-and adjusting the stylesheet and DocBook directories in these declarations):
-<?xml-stylesheet type="text/xsl" 
-      href="../htmlruntime/docbook-templates/stylesheets/oasis-note-html.xsl"?>
-<?oasis-spec-base-uri ../htmlruntime/docbook-templates/?>
-<!DOCTYPE article
-  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" 
-         "../htmlruntime/docbook-templates/docbook/docbookx.dtd" 
-           "../htmlruntime/docbook-templates/mathml2/mathml2.dtd">
+  Structure follows the OASIS Board-approved master template
+  "OASIS Standard / Committee Specification / Committee Specification
+  Draft" (master version 1.05) listed at https://docs.oasis-open.org/templates/
+  as far as the OASIS 2025 DocBook layout supports it.
 
-For use when a committee document is published in a local environment only
-(note the instructions for local publishing require adjusting the stylesheet
- and DocBook directories in these declarations):
-<?xml-stylesheet type="text/xsl" 
-href="file:///Users/admin/z/oasis/docbook-templates/stylesheets/oasis-specification-html.xsl"?>
-<!DOCTYPE article
-  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-         "file:///Users/admin/z/oasis/docbook-templates/docbook/docbookx.dtd" 
-           "file:///Users/admin/z/oasis/docbook-templates/mathml2/mathml2.dtd">
+  Publish with ../publish.sh (requires the docbook-resources repository
+  as a sibling of the docbook-templates repository).
+
+  Everything in {curly braces} is a placeholder to be replaced.
+  Comments starting with "TEMPLATE:" are guidance to be removed.
+
+  The public identifiers below are resolved by the catalog in the
+  docbook-resources repository; the system identifiers are used only by
+  tools not configured with that catalog.
 -->
-<?xml-stylesheet type="text/xsl" 
-      href="../htmlruntime/docbook-templates/stylesheets/oasis-note-html.xsl"?>
-<?oasis-spec-base-uri ../htmlruntime/docbook-templates/?>
 <!DOCTYPE article
-  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" 
-         "../htmlruntime/docbook-templates/docbook/docbookx.dtd" 
+  PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+         "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"
 [
-<!--the document properties-->
-<!ENTITY name "spec-docbook-template">
-<!ENTITY pversion "0.8">
-<!ENTITY version "0.9">
-<!ENTITY stage "wd01">
-<!ENTITY stagetext "Stage and revision">
-<!ENTITY standard "Stage and revision / Alternate stage and revision">
-<!ENTITY this-loc   "https://docs.oasis-open.org/templates/DocBook/spec-&version;/template">
-<!ENTITY previous-loc "http://docs.oasis-open.org/templates/DocBook/spec-&pversion;/template">
-<!ENTITY latest-loc   "https://docs.oasis-open.org/templates/DocBook/oasis-specification/template">
-<!ENTITY pubdate "29 December 2025">
+<!--TEMPLATE: the document properties; per the OASIS Naming Directives
+    the work product file name is {wp-abbrev}-v{version}-{stage}{rev},
+    for example "example-spec-v1.0-csd01" -->
+<!ENTITY tc        "{tc-shortname}">
+<!ENTITY wp        "{wp-abbrev}">
+<!ENTITY version   "1.0">
+<!--TEMPLATE: stage abbreviations are csd##, cs##, os (never numbered)-->
+<!ENTITY stage     "csd01">
+<!--TEMPLATE: the stage in words, e.g. "Committee Specification 01" or
+    "OASIS Standard"; use a "/" to break the heading over lines, e.g.
+    "Committee Specification Draft 02 / Public Review Draft 01" -->
+<!ENTITY stagetext "Committee Specification Draft 01">
+<!--TEMPLATE: only the first declaration of an entity is used, so the
+    declarations for other stages can be kept below the active one and
+    moved above it when the stage changes (a technique from the UBL
+    TC's hub document) -->
+<!ENTITY stagetext "Committee Specification Draft 02 / Public Review Draft 01">
+<!ENTITY stagetext "Committee Specification 01">
+<!ENTITY stagetext "OASIS Standard">
+<!ENTITY title     "{Specification Title} Version &version;">
+<!ENTITY pubdate   "{DD Month YYYY}">
+<!ENTITY year      "{YYYY}">
+<!ENTITY name      "&wp;-v&version;-&stage;">
+<!ENTITY this-loc
+  "https://docs.oasis-open.org/&tc;/&wp;/v&version;/&stage;">
+<!--TEMPLATE: the previous stage, used when there is one-->
+<!ENTITY pstage    "cs01">
+<!ENTITY previous-loc
+  "https://docs.oasis-open.org/&tc;/&wp;/v&version;/&pstage;">
+<!ENTITY latest-loc
+  "https://docs.oasis-open.org/&tc;/&wp;/v&version;">
 
+<!--TEMPLATE: content generated from other sources (for example a list
+    of namespaces or a table built from schemas) is best kept in external
+    parsed entities that are regenerated by the build and never edited by
+    hand, as the UBL TC does, e.g.:
+<!ENTITY summary-namespaces SYSTEM "summary-namespaces-ent.xml">
+    and then &summary-namespaces; where the content belongs -->
+
+<!--MathML support (remove if no equations are used)-->
 <!ENTITY % MATHML.prefixed "INCLUDE">
 <!ENTITY % MATHML.prefix "mml">
 <!ENTITY % equation.content "(alt?, (graphic+|mediaobject+|mml:math))">
-<!ENTITY % inlineequation.content 
+<!ENTITY % inlineequation.content
                 "(alt?, (inlinegraphic+|inlinemediaobject+|mml:math))">
 <!ENTITY % mathml PUBLIC "-//W3C//DTD MathML 2.0//EN"
-           "../htmlruntime/docbook-templates/mathml2/mathml2.dtd">
+           "http://www.w3.org/Math/DTD/mathml2/mathml2.dtd">
 %mathml;
 ]>
-<article status="&standard;">
+<article status="&stagetext;" conformance="ids quotes eBuzzwords">
+  <!--TEMPLATE: Antenna House-specific line numbering for review drafts;
+      remove the comment delimiters to engage it when formatting PDF
+      with that engine (other engines ignore these instructions)
+  <?axf line-number show?>
+  <?axf line-number-position end?>
+  <?axf line-number-interval 5?>
+  <?axf line-number-reset page?>
+  -->
   <articleinfo>
-    <title>Specification Title Version X.X</title>
-    <releaseinfo role="cvs">spec-docbook-template-0.9-wd01.xml</releaseinfo>
-    <productname>&name;</productname>
-    <productnumber>&version;-&stage;</productnumber>
-    <releaseinfo role="track">Standards Track</releaseinfo>
-    <releaseinfo role="OASIS-specification-this-authoritative">&this-loc;/&name;-&stage;.html</releaseinfo>
-    <releaseinfo role="OASIS-specification-this">&this-loc;/&name;-&stage;.pdf</releaseinfo>
-    <releaseinfo role="OASIS-specification-this">&this-loc;/&name;-&stage;.xml</releaseinfo>
-    <releaseinfo role="OASIS-specification-previous-authoritative">&previous-loc;/&name;.html</releaseinfo>
-    <releaseinfo role="OASIS-specification-previous">&previous-loc;/&name;.pdf</releaseinfo>
-    <releaseinfo role="OASIS-specification-previous">&previous-loc;/&name;.xml</releaseinfo>
-    <releaseinfo role="OASIS-specification-latest-authoritative">&latest-loc;/&name;.html</releaseinfo>
-    <releaseinfo role="OASIS-specification-latest">&latest-loc;/&name;.pdf</releaseinfo>
-    <releaseinfo role="OASIS-specification-latest">&latest-loc;/&name;.xml</releaseinfo>
-    <releaseinfo role="committee"><ulink url="http://www.oasis-open.org/committees/{tc-shortname}" conformance="skip">OASIS
-        {official name of technical committee} TC</ulink></releaseinfo>
+    <title>&title;</title>
+    <productname>&wp;</productname>
+    <productnumber>v&version;-&stage;</productnumber>
+    <releaseinfo role="track">Standards Track Work Product</releaseinfo>
+    <!--TEMPLATE: "-authoritative" adds "(Authoritative)" to the entry-->
+    <releaseinfo role="OASIS-specification-this-authoritative" lang="none">&this-loc;/&name;.html</releaseinfo>
+    <releaseinfo role="OASIS-specification-this" lang="none">&this-loc;/&name;.pdf</releaseinfo>
+    <releaseinfo role="OASIS-specification-this" lang="none">&this-loc;/&name;.xml</releaseinfo>
+    <!--TEMPLATE: for a first publication omit the "previous" entries and
+        the layout shows "N/A"; "-draft" entries are rendered as text, not
+        as links, which is useful before the location exists -->
+    <releaseinfo role="OASIS-specification-previous-draft" lang="none">N/A</releaseinfo>
+    <!--TEMPLATE: when there is a previous stage, for example:
+    <releaseinfo role="OASIS-specification-previous-authoritative"
+      lang="none">&previous-loc;/&wp;-v&version;-&pstage;.html</releaseinfo>
+    -->
+    <releaseinfo role="OASIS-specification-latest-authoritative" lang="none">&latest-loc;/&wp;-v&version;.html</releaseinfo>
+    <releaseinfo role="OASIS-specification-latest" lang="none">&latest-loc;/&wp;-v&version;.pdf</releaseinfo>
+    <releaseinfo role="OASIS-specification-latest" lang="none">&latest-loc;/&wp;-v&version;.xml</releaseinfo>
+    <releaseinfo role="committee"><ulink
+        url="https://www.oasis-open.org/committees/&tc;/"
+        conformance="skip">OASIS {official name of technical committee} TC</ulink></releaseinfo>
     <authorgroup>
-      <editor>
-        <firstname>Jane</firstname>
-        <surname>Doe</surname>
-        <affiliation>
-          <orgname><ulink url="www.example.com" conformance="skip">Example Corporation</ulink></orgname>
-        </affiliation>
-        <email>jane.doe@example.com</email>
-      </editor>
+      <!--TEMPLATE: <othercredit> without a role is a chair-->
       <othercredit>
         <firstname>Mary</firstname>
         <surname>Baker</surname>
-        <affiliation>
-          <orgname>Another Corporation</orgname>
-        </affiliation>
+        <affiliation><orgname>{Another Corporation}</orgname></affiliation>
         <email>mary.baker@example.com</email>
       </othercredit>
-      <othercredit>
+      <othercredit role="secretary">
         <firstname>James</firstname>
         <surname>Butcher</surname>
-        <affiliation>
-          <orgname>Associate Member</orgname>
-        </affiliation>
+        <affiliation><orgname>{Individual Member}</orgname></affiliation>
         <email>james.butcher@example.com</email>
       </othercredit>
+      <editor>
+        <firstname>Jane</firstname>
+        <surname>Doe</surname>
+        <affiliation><orgname>{Example Corporation}</orgname></affiliation>
+        <email>jane.doe@example.com</email>
+      </editor>
     </authorgroup>
     <pubdate>&pubdate;</pubdate>
     <copyright>
-      <year>2019</year>
+      <year>&year;</year>
+      <holder>OASIS Open</holder>
     </copyright>
-    <legalnotice role="additional">
-      <title>Additional artifacts</title>
-      <para>This prose specification is one component of a Work Product which also includes:</para>
-      <itemizedlist spacing="compact">
-        <listitem>
-          <para>{XML schemas}</para>
-        </listitem>
-        <listitem>
-          <para>{Other parts}</para>
-        </listitem>
-      </itemizedlist>
+    <abstract>
+      <para>{This specification defines ...}</para>
+    </abstract>
+    <legalnotice role="citation">
+      <title>Citation format</title>
+      <para>When referencing this document, the following citation format
+        should be used:</para>
+      <bibliolist>
+        <bibliomixed conformance="skip"><abbrev>&wp;-v&version;</abbrev>
+          <citetitle>&title;</citetitle>. Edited by Jane Doe. &pubdate;.
+          <releaseinfo>OASIS &stagetext;.</releaseinfo>
+          <bibliomisc>[Online]. Available: <ulink
+              url="&this-loc;/&name;.html">&this-loc;/&name;.html</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
     </legalnotice>
     <legalnotice role="related">
       <title>Related work</title>
-      <para>This specification replaces or supersedes:</para>
+      <para>This document replaces or supersedes:</para>
       <itemizedlist spacing="compact">
-        <listitem>
-          <para>{specification replaced by this standard}</para>
-        </listitem>
-        <listitem>
-          <para>{specification replaced by this standard} </para>
-        </listitem>
+        <listitem><para>{full reference in IEEE reference format}</para></listitem>
       </itemizedlist>
-      <para>This specification is related to:</para>
+      <para>This document is related to:</para>
       <itemizedlist spacing="compact">
-        <listitem>
-          <para>{related specifications}</para>
-        </listitem>
-        <listitem>
-          <para>{related specifications}</para>
-        </listitem>
+        <listitem><para>{full reference in IEEE reference format}</para></listitem>
+      </itemizedlist>
+    </legalnotice>
+    <legalnotice role="additional">
+      <title>Additional artifacts</title>
+      <para>This prose specification is one component of a Work Product
+        that also includes:</para>
+      <itemizedlist spacing="compact">
+        <listitem><para>{XML schemas, JSON schemas, other parts}</para></listitem>
       </itemizedlist>
     </legalnotice>
     <legalnotice role="namespaces">
       <title>Declared XML namespaces</title>
-      <para><ulink url="https://docs.oasis-open.org/ns/{tc-shortname}/xxxx">https://docs.oasis-open.org/ns/{tc-shortname}/xxxx</ulink></para>
+      <para><ulink url="https://docs.oasis-open.org/ns/&tc;/{xxxx}"
+          conformance="skip">https://docs.oasis-open.org/ns/&tc;/{xxxx}</ulink></para>
     </legalnotice>
-    <abstract>
-      <para>{This specification defines...}</para>
-    </abstract>
-    <legalnotice role="status">
-      <title>Status</title>
-      <para><emphasis>(Use the following for a working draft; please check with TC Administration for any revisions to this content as the guidelines change from time to time)</emphasis></para>
-      <para>This <ulink url="http://www.oasis-open.org/policies-guidelines/tc-process#dWorkingDraft" conformance="skip">Working Draft</ulink> (WD) has been produced by one or more TC Members; it has not yet been voted on by the TC or <ulink
-          url="http://www.oasis-open.org/policies-guidelines/tc-process#committeeDraft" conformance="skip">approved</ulink> as a Committee Draft (Committee Specification Draft or a Committee Note Draft). The OASIS document <ulink
-          url="http://www.oasis-open.org/policies-guidelines/tc-process#standApprovProcess" conformance="skip">Approval Process</ulink> begins officially with a TC vote to approve a WD as a Committee Draft. A TC may approve a Working Draft, revise it, and re-approve it any number of times as a
-        Committee Draft.</para>
-      <para><emphasis>(Use the following for approved documents; please check with TC Administration for any revisions to this content as the guidelines change from time to time)</emphasis></para>
-      <para>This document was last revised or approved by the {TC name | membership of OASIS} on the above date. The level of approval is also listed above. Check the &#x201c;Latest version&#x201d; location noted above for possible later revisions of this document. Any other numbered Versions and
-        other technical work produced by the Technical Committee (TC) are listed at <ulink url="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev={tc-shortname}#technical">https://www.oasis-open.org/committees/tc_home.php?wg_abbrev={tc-shortname}#technical</ulink>.</para>
-      <para>TC members should send comments on this document to the TC&#x2019;s email list. Others should send comments to the TC&#x2019;s public comment list, after subscribing to it by following the instructions at the &#x201c;<ulink
-          url="http://www.oasis-open.org/committees/comments/index.php?wg_abbrev={tc-shortname}" conformance="skip">Send A Comment</ulink>&#x201d; button on the Technical Committee&#x2019;s web page at <ulink url="https://www.oasis-open.org/committees/{tc-shortname}/"
-          >https://www.oasis-open.org/committees/{tc-shortname}/</ulink>.</para>
-      <para>This &stagetext; is provided under the [<ulink conformance="skip" url="https://www.oasis-open.org/policies-guidelines/ipr/#Non-Assertion-Mode">Non-Assertion</ulink> | <ulink conformance="skip" url="https://www.oasis-open.org/policies-guidelines/ipr/#RF-on-Limited-Mode">RF on Limited
-          Terms</ulink> | <ulink conformance="skip" url="https://www.oasis-open.org/policies-guidelines/ipr/#RF-on-RAND-Mode">RF on RAND Terms</ulink> | <ulink conformance="skip" url="https://www.oasis-open.org/policies-guidelines/ipr/#RAND-Mode">RAND</ulink>] Mode of the <ulink
-          url="https://www.oasis-open.org/policies-guidelines/ipr" conformance="skip">OASIS IPR Policy</ulink>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification, and any
-        offers of patent licensing terms, please refer to the Intellectual Property Rights section of the Technical Committee web page (<ulink url="https://www.oasis-open.org/committees/ubl/ipr.php">https://www.oasis-open.org/committees/ubl/ipr.php</ulink>).</para>
-      <para>Note that any machine-readable content (<ulink url="https://www.oasis-open.org/policies-guidelines/tc-process-2017-05-26#wpComponentsCompLang" conformance="skip">Computer Language Definitions</ulink>) declared Normative for this Work Product is provided in separate plain text files. In
-        the event of a discrepancy between any such plain text file and display content in the Work Product&#x2019;s prose narrative document(s), the content in the separate plain text file prevails.</para>
-      <para>The non-normative errata page for this specification is located at <ulink url="&latest-loc;/&name;-errata.html">&latest-loc;/&name;-errata.html</ulink>.</para>
-    </legalnotice>
-    <legalnotice role="citation">
-      <title>Citation format</title>
-      <para>When referencing this specification the following citation format should be used:</para>
-      <bibliolist>
-        <bibliomixed conformance="skip">
-          <abbrev>&name;</abbrev>
-          <citetitle>Specification Title Version X.X.</citetitle>
-          <date>&pubdate;. </date>
-          <releaseinfo>OASIS Committee Specification Draft &stage;. </releaseinfo>
-          <bibliomisc><ulink url="&this-loc;/&name;.html">&this-loc;/&name;.html</ulink>.</bibliomisc>
-        </bibliomixed>
-      </bibliolist>
-    </legalnotice>
+    <!--TEMPLATE: the 2025 layout shows no separate status section; as in
+        the 2025 master templates, the status is summarized here on the title
+        page and the full notices are in an appendix -->
     <legalnotice role="notices">
-      <title>Notices</title>
-      <para><emphasis>(Please check with TC Administration for any revisions to this content as the guidelines change from time to time)</emphasis></para>
-      <para>Copyright &#169; OASIS Open 2019. All Rights Reserved. </para>
-      <para>All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the &#8220;OASIS IPR Policy&#8221;). The full <ulink url="http://www.oasis-open.org/policies-guidelines/ipr" conformance="skip">Policy</ulink> may be found at
-        the OASIS website.</para>
-      <para>This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided
-        that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document
-        or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English.</para>
-      <para>The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.</para>
-      <para>This document and the information contained herein is provided on an &#8220;AS IS&#8221; basis and OASIS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY OWNERSHIP RIGHTS AND ANY IMPLIED
-        WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</para>
-      <para>OASIS requests that any OASIS Party or any other party that believes it has patent claims that would necessarily be infringed by implementations of this OASIS Committee Specification or OASIS Standard notify OASIS TC Administrator and provide an indication of its willingness to grant
-        patent licenses to such patent claims in a manner consistent with the IPR Mode of the OASIS Technical Committee that produced this specification.</para>
-      <para>OASIS invites any party to contact the OASIS TC Administrator if it is aware of a claim of ownership of any patent claims that would necessarily be infringed by implementations of this specification by a patent holder that is not willing to provide a license to such patent claims in a
-        manner consistent with the IPR Mode of the OASIS Technical Committee that produced this specification. OASIS may include such claims on its website, but disclaims any obligation to do so.</para>
-      <para>OASIS takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be
-        available; neither does it represent that it has made any effort to identify any such rights. Information on OASIS&#8217; procedures with respect to rights in any document or deliverable produced by an OASIS Technical Committee can be found on the OASIS website. Copies of claims of rights
-        made available for publication and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this OASIS Committee Specification or OASIS Standard, can be
-        obtained from the OASIS TC Administrator. OASIS makes no representation that any information or list of intellectual property rights will at any time be complete, or that any claims in such list are, in fact, Essential Claims.</para>
-      <para>The name &#8220;OASIS&#8221; is a trademark of <ulink url="http://www.oasis-open.org" conformance="skip">OASIS</ulink>, the owner and developer of this specification, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and
-        implementation and use of, specifications, while reserving the right to enforce its marks against misleading uses. Please see <ulink url="https://www.oasis-open.org/policies-guidelines/trademark.php">https://www.oasis-open.org/policies-guidelines/trademark.php</ulink> for guidance.</para>
+      <title>License, document status, and notices</title>
+      <para>Copyright &#xa9; OASIS Open &year;. All Rights Reserved.</para>
+      <para>This document was last revised or approved by the OASIS
+        {official name of technical committee} TC on the above date. The level of
+        approval is also listed above. Check the &#x201c;Latest stage&#x201d;
+        location noted above for possible
+        later revisions of this document. Any other numbered versions and
+        other technical work produced by the Technical Committee (TC) are
+        listed at <ulink
+          url="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=&tc;#technical"
+          conformance="skip">the TC&#x2019;s publications page</ulink>.</para>
+      <para>TC members should send comments on this document to the
+        TC&#x2019;s email list. Others should send comments to the
+        TC&#x2019;s public comment list, after subscribing to it by
+        following the instructions at the <ulink
+          url="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=&tc;"
+          conformance="skip">TC&#x2019;s comments page</ulink>.</para>
+      <para>This document is provided under the {Non-Assertion | RF on
+        Limited Terms | RF on RAND Terms | RAND} Mode of the <ulink
+          url="https://www.oasis-open.org/policies-guidelines/ipr/"
+          conformance="skip">OASIS IPR Policy</ulink>, the mode chosen
+        when the Technical Committee was established. For information on
+        whether any patents have been disclosed that may be essential to
+        implementing this document, and any offers of patent licensing
+        terms, please refer to the Intellectual Property Rights section of
+        the <ulink url="https://www.oasis-open.org/committees/&tc;/ipr.php"
+          conformance="skip">TC&#x2019;s web page</ulink>.</para>
+      <para>Note that any machine-readable content (Computer Language
+        Definitions) declared Normative for this Work Product is provided
+        in separate plain text files. In the event of a discrepancy
+        between any such plain text file and display content in the Work
+        Product&#x2019;s prose narrative document(s), the content in the
+        separate plain text file prevails.</para>
+      <para>Distributed under the terms of the <ulink
+          url="https://www.oasis-open.org/policies-guidelines/ipr/"
+          conformance="skip">OASIS IPR Policy</ulink>. For complete
+        copyright information please see the full Notices in <xref
+          linkend="A-NOTICES"/>.</para>
     </legalnotice>
   </articleinfo>
-  <section id="S-INTRODUCTION">
-    <title>Introduction</title>
-    <section id="S-OVERVIEW">
-      <title>Overview</title>
-      <para>This is a pro-forma XML instance of the DocBook <xref linkend="docbook"/> vocabulary illustrating the components of an OASIS standards-related document. This XML file also includes the use of XML stylesheet association <xref linkend="xml-assoc"/>.</para>
-      <para>The markup is suitable for publishing according to OASIS conventions by using the available OASIS Specification Publishing in DocBook XML stylesheets <xref linkend="oasis-spec"/>. Please review the publishing information for details on the environment and this template.</para>
-      <para>What follows is some Lorem text in order to force a page break.</para>
-      <para>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Nullam justo. Mauris eleifend, pede at congue porttitor, magna tellus consectetuer odio, et dapibus quam velit quis lectus. Curabitur vestibulum mattis leo. Vestibulum eget massa. Etiam a ligula sed massa placerat interdum. In hac
-        habitasse platea dictumst. Curabitur augue sapien, tincidunt non, varius et, tincidunt non, augue. Proin urna. In diam dolor, pulvinar quis, euismod vitae, rhoncus sed, odio. Vestibulum pellentesque feugiat turpis. Sed viverra, est ut consequat mattis, neque libero porta metus, sit amet
-        aliquam magna tellus vitae erat. Etiam quam arcu, euismod vel, elementum vitae, gravida sed, eros. In sagittis justo ut orci. Nulla neque urna, porttitor ut, lobortis vel, mollis vel, ipsum. Curabitur lacinia. Ut dui. Donec sapien lorem, molestie ac, vestibulum eu, posuere vel, leo. Nam
-        hendrerit molestie enim. Suspendisse potenti. Etiam dapibus nulla id ligula. Ut a arcu. Sed at nulla. Proin viverra odio sed velit. Praesent leo. Nulla scelerisque, mauris volutpat ultricies fringilla, nunc lectus elementum ligula, non ultricies metus ligula hendrerit ante. Pellentesque
-        posuere ullamcorper enim. Mauris viverra elit vitae justo. Suspendisse potenti. Curabitur ultrices commodo sapien. Cras convallis scelerisque neque. Nullam sit amet tortor. Sed posuere libero ut justo. Donec dignissim elementum quam. Donec egestas sem eu elit. Duis sed ipsum. In pretium
-        ultrices magna.</para>
-      <para>Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa, quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, explicabo. Nemo enim ipsam voluptatem, quia voluptas sit, aspernatur aut odit aut
-        fugit, sed quia consequuntur magni dolores eos, qui ratione voluptatem sequi nesciunt, neque porro quisquam est, qui dolorem ipsum, quia dolor sit, amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt, ut labore et dolore magnam aliquam quaerat voluptatem. Ut
-        enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit, qui in ea voluptate velit esse, quam nihil molestiae consequatur, vel illum, qui dolorem eum fugiat, quo voluptas nulla
-        pariatur? [33] At vero eos et accusamus et iusto odio dignissimos ducimus, qui blanditiis praesentium voluptatum deleniti atque corrupti, quos dolores et quas molestias excepturi sint, obcaecati cupiditate non provident, similique sunt in culpa, qui officia deserunt mollitia animi, id est
-        laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio, cumque nihil impedit, quo minus id, quod maxime placeat, facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem
-        quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet, ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores
-        repellat.</para>
-      <para>All text is normative unless otherwise labeled.</para>
-    </section>
-    <section id="S-TERMINOLOGY">
-      <title>Terminology</title>
-      <section id="S-KEY-WORDS">
-        <title> Key words</title>
-        <para>The key words <glossterm>must</glossterm>, <glossterm>must not</glossterm>, <glossterm>required</glossterm>, <glossterm>shall</glossterm>, <glossterm>shall not</glossterm>, <glossterm>should</glossterm>, <glossterm>should not</glossterm>, <glossterm>recommended</glossterm>,
-            <glossterm>may</glossterm>, and <glossterm>optional</glossterm> are to be interpreted as described in <xref linkend="rfc2119"/>. Note that for reasons of style, these words are not capitalized in this document.</para>
-      </section>
-      <section id="S-DEFINITIONS">
-        <title> Definitions</title>
+
+  <section id="S-SCOPE">
+    <title>Scope</title>
+    <para>{What is the purpose and scope of this document? Expect this
+      text to be reused elsewhere to explain the document in summary form.
+      This is not the TC scope; it is the intended purpose of this
+      document. Four paragraphs or fewer is recommended.}</para>
+    <para>This template is a pro forma DocBook <xref linkend="docbook"/>
+      instance illustrating the components of an OASIS Standards Track
+      Work Product and a selection of DocBook constructs of interest to
+      committee editors. All text is normative unless otherwise
+      labeled.</para>
+  </section>
+
+  <section id="S-DEFINITIONS-AND-ACRONYMS">
+    <title>Definitions and Acronyms</title>
+    <section id="S-DEFINITIONS">
+      <title>Definitions</title>
+      <section id="S-TERMS-DEFINED-ELSEWHERE">
+        <title>Terms Defined Elsewhere</title>
+        <para>This document uses the following terms defined
+          elsewhere:</para>
         <variablelist>
           <varlistentry>
-            <term> term</term>
+            <term><glossterm>{Term 1}</glossterm></term>
             <listitem>
-              <para>Definition</para>
-            </listitem>
-          </varlistentry>
-          <varlistentry>
-            <term> term</term>
-            <listitem>
-              <para>Definition</para>
+              <para><xref linkend="rfc2119"/>: {optional quoted
+                definition}</para>
             </listitem>
           </varlistentry>
         </variablelist>
       </section>
-      <section id="S-KEY-CONCEPTS">
-        <title> Key concepts</title>
+      <section id="S-TERMS-DEFINED-IN-THIS-DOCUMENT">
+        <title>Terms Defined in this Document</title>
+        <para>This document defines the following terms:</para>
         <variablelist>
           <varlistentry>
-            <term> concept</term>
+            <term><glossterm>{Term 2}</glossterm></term>
             <listitem>
-              <para>Definition</para>
-            </listitem>
-          </varlistentry>
-          <varlistentry>
-            <term> concept</term>
-            <listitem>
-              <para>Definition</para>
-            </listitem>
-          </varlistentry>
-          <varlistentry>
-            <term> concept</term>
-            <listitem>
-              <para>Definition</para>
+              <para>{definition}</para>
             </listitem>
           </varlistentry>
         </variablelist>
       </section>
     </section>
-    <section id="S-NORMATIVE-REFERENCES">
-      <title>Normative References</title>
-      <bibliolist>
-        <bibliomixed id="docbook">
-          <abbrev>DocBook</abbrev>
-          <citetitle>DocBook 4.5 </citetitle>
-          <date>17 January 2005. </date>
-          <releaseinfo>OASIS Committee Draft 4.5. </releaseinfo>
-          <bibliomisc><ulink url="https://www.docbook.org/specs/docbook-4.5-spec.html">https://www.docbook.org/specs/docbook-4.5-spec.html</ulink>.</bibliomisc>
-        </bibliomixed>
-        <bibliomixed id="rfc2119"><abbrev>RFC 2119</abbrev>
-          <citetitle>Key words for use in RFCs to Indicate Requirement Levels</citetitle>, <date>March 1997. </date>
-          <author>
-            <firstname>S. </firstname>
-            <surname>Bradner</surname>
-          </author>. <releaseinfo>IETF (Internet Engineering Task Force) RFC 2119, </releaseinfo>
-          <bibliomisc><ulink url="http://www.ietf.org/rfc/rfc2119.txt">http://www.ietf.org/rfc/rfc2119.txt</ulink>.</bibliomisc>
-        </bibliomixed>
-      </bibliolist>
-    </section>
-    <section id="S-NON-NORMATIVE-REFERENCES">
-      <title>Non-Normative References</title>
-      <bibliolist>
-        <bibliomixed id="oasis-spec">
-          <abbrev>oasis-spec</abbrev>
-          <citetitle>OASIS Specification Publishing in DocBook XML Version &version;. </citetitle>
-          <date>&pubdate;. </date>
-          <releaseinfo>OASIS Working Draft. </releaseinfo>
-          <bibliomisc><ulink url="https://docs.oasis-open.org/templates/DocBook/spec-&version;/oasis-specification-&version;-&stage;.html">https://docs.oasis-open.org/templates/DocBook/spec-&version;/oasis-specification-&version;-&stage;.html</ulink>.</bibliomisc>
-        </bibliomixed>
-        <bibliomixed id="xml-assoc"><abbrev>xml-assoc</abbrev>
-          <title>Associating Style Sheets with XML documents Version 1.0. </title>
-          <date>29 June 1999. </date>
-          <author>
-            <firstname>James </firstname>
-            <surname>Clark</surname>
-          </author>. <releaseinfo>W3C Recommendation. </releaseinfo>
-          <bibliomisc><ulink url="http://www.w3.org/1999/06/REC-xml-stylesheet-19990629">http://www.w3.org/1999/06/REC-xml-stylesheet-19990629</ulink></bibliomisc>
-        </bibliomixed>
-      </bibliolist>
+    <section id="S-ABBREVIATIONS-AND-ACRONYMS">
+      <title>Abbreviations and Acronyms</title>
+      <para>This document uses the following abbreviations and
+        acronyms:</para>
+      <variablelist>
+        <varlistentry>
+          <term><acronym>XSL-FO</acronym></term>
+          <listitem>
+            <para>Extensible Stylesheet Language Formatting
+              Objects</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
     </section>
   </section>
-  <section id="S-SECTION-TITLE">
-    <title>Section Title</title>
-    <section id="S-SUB-SECTION-TITLE">
-      <title>Sub-section Title</title>
-      <section id="S-SUB-SUB-SECTION-TITLE">
-        <title>Sub-sub-section Title</title>
-        <section id="S-SUB-SUB-SUB-SECTION-TITLE">
-          <title>Sub-sub-sub-section Title</title>
-          <section id="S-SUB-SUB-SUB-SECTION-INTRODUCTION">
-            <title>Sub-sub-sub-section Introduction</title>
-            <para>The parent level, this level and other deeper levels do not go into the table of contents.</para>
-          </section>
-          <section id="S-SUB-SUB-SUB-SUB-SECTION-TITLE">
-            <title>Sub-sub-sub-sub-section Title</title>
-            <para>The parent level, this level and other deeper levels do not go into the table of contents.</para>
-          </section>
+
+  <section id="S-DOCUMENT-CONVENTIONS">
+    <title>Document Conventions</title>
+    <section id="S-KEY-WORDS">
+      <title>Key Words</title>
+      <para>The key words &#x201c;MUST&#x201d;, &#x201c;MUST NOT&#x201d;,
+        &#x201c;REQUIRED&#x201d;, &#x201c;SHALL&#x201d;, &#x201c;SHALL
+        NOT&#x201d;, &#x201c;SHOULD&#x201d;, &#x201c;SHOULD NOT&#x201d;,
+        &#x201c;RECOMMENDED&#x201d;, &#x201c;NOT RECOMMENDED&#x201d;,
+        &#x201c;MAY&#x201d;, and &#x201c;OPTIONAL&#x201d; in this document
+        are to be interpreted as described in BCP 14 <xref
+          linkend="rfc2119"/> <xref linkend="rfc8174"/> when, and only
+        when, they appear in all capitals, as shown here.</para>
+      <para>TEMPLATE: when authoring, a key word may be marked up as
+        <literal>&lt;phrase role="keyword"&gt;must&lt;/phrase&gt;</literal>
+        and the stylesheets render it in capitals: <phrase
+          role="keyword">must</phrase>.</para>
+    </section>
+    <section id="S-TYPOGRAPHICAL-CONVENTIONS">
+      <title>Typographical Conventions</title>
+      <para>{Describe any typographical conventions with special
+        significance in this document, or state &#x201c;None&#x201d;.}</para>
+    </section>
+  </section>
+
+  <section id="S-INTRODUCTION">
+    <title>Introduction</title>
+    <section id="S-ADDITIONAL-INTRODUCTION-SUBSECTIONS-AS-NEEDED">
+      <title>{Additional Introduction Subsections as Needed}</title>
+      <para>{Introductory text explaining the larger context of the
+        document, its history, or the circumstances that led to its
+        creation or revision.}</para>
+    </section>
+    <section id="S-CHANGES-FROM-THE-PREVIOUS-VERSION">
+      <title>Changes From the Previous Version</title>
+      <para>The list of changes from the previous version and any revision
+        history can be found in <xref
+          linkend="A-CHANGES-FROM-PREVIOUS-VERSION"/>.</para>
+    </section>
+  </section>
+
+  <section id="S-DOCBOOK-CONSTRUCTS-FOR-COMMITTEE-EDITORS">
+    <title>DocBook Constructs for Committee Editors</title>
+    <section id="S-FIGURES-AND-GRAPHICS">
+      <title>Figures and Graphics</title>
+      <para>A formal figure has a title, is numbered, and is listed by
+        number when cross-referenced: <xref linkend="F-PUBLISHING-FLOW"/>
+        is line art provided as SVG for HTML and as a 300&#xa0;dpi PNG for
+        PDF. The <literal>role</literal> attribute on
+        <literal>&lt;imageobject&gt;</literal> selects the rendition:
+        <literal>role="html"</literal> for HTML and
+        <literal>role="pdf"</literal> for PDF (the DocBook role
+        <literal>"fo"</literal> is also accepted for PDF). Drop the roles and
+        keep one SVG <literal>&lt;imageobject&gt;</literal> when your XSL-FO
+        engine supports SVG.</para>
+      <figure id="F-PUBLISHING-FLOW">
+        <title>Publishing flow</title>
+        <mediaobject>
+          <imageobject role="html">
+            <imagedata fileref="images/example-diagram.svg" format="SVG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <imageobject role="pdf">
+            <imagedata fileref="images/example-diagram.png" format="PNG"
+              contentwidth="150mm" align="center"/>
+          </imageobject>
+          <textobject>
+            <phrase>DocBook XML is validated against the DTD, optionally
+              checked against the writing rules, and transformed by XSLT
+              into HTML and into XSL-FO from which PDF is
+              formatted.</phrase>
+          </textobject>
+        </mediaobject>
+      </figure>
+      <para>A photograph or other raster image is sized with
+        <literal>width</literal> (or <literal>contentwidth</literal>) so
+        that it does not depend on the resolution stored in the file, as
+        in <xref linkend="F-SAMPLE-PHOTOGRAPH"/>. Always supply a
+        <literal>&lt;textobject&gt;</literal> as the text alternative for
+        accessibility.</para>
+      <figure id="F-SAMPLE-PHOTOGRAPH">
+        <title>Sample photograph</title>
+        <mediaobject>
+          <imageobject>
+            <imagedata fileref="images/example-photo.jpg" format="JPG"
+              width="60mm" align="center"/>
+          </imageobject>
+          <textobject>
+            <phrase>Autumn foliage in red, orange, yellow and green.</phrase>
+          </textobject>
+          <caption>
+            <para>A caption, unlike the title, can hold paragraphs of
+              explanatory text.</para>
+          </caption>
+        </mediaobject>
+      </figure>
+      <para>An <literal>&lt;informalfigure&gt;</literal> is neither titled
+        nor numbered, and an <literal>&lt;inlinemediaobject&gt;</literal>
+        places a small graphic in running text.</para>
+    </section>
+    <section id="S-TABLES">
+      <title>Tables</title>
+      <para><xref linkend="T-SAMPLE-TABLE"/> illustrates column widths,
+        a spanning heading, a cell spanning rows, alignment and the
+        OASIS-specific <literal>role="font-size-90%"</literal> for the
+        size of the text in the cells.</para>
+      <table id="T-SAMPLE-TABLE" frame="all" role="font-size-90%">
+        <title>Sample table</title>
+        <tgroup cols="4" colsep="1" rowsep="1">
+          <colspec colname="c1" colwidth="2*"/>
+          <colspec colname="c2" colwidth="1*" align="center"/>
+          <colspec colname="c3" colwidth="1*" align="center"/>
+          <colspec colname="c4" colwidth="3*"/>
+          <thead>
+            <row>
+              <entry morerows="1" valign="bottom">Name</entry>
+              <entry namest="c2" nameend="c3" align="center">Counts</entry>
+              <entry morerows="1" valign="bottom">Notes</entry>
+            </row>
+            <row>
+              <entry>#1</entry>
+              <entry>#2</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>AB</entry>
+              <entry>3</entry>
+              <entry>6</entry>
+              <entry morerows="1" valign="middle">This cell spans two
+                rows.</entry>
+            </row>
+            <row>
+              <entry>BC</entry>
+              <entry>7</entry>
+              <entry>4</entry>
+            </row>
+            <row>
+              <entry>CD</entry>
+              <entry namest="c2" nameend="c3">spans two columns</entry>
+              <entry>Last row.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <para>An <literal>&lt;informaltable&gt;</literal> is neither titled
+        nor numbered.</para>
+    </section>
+    <section id="S-EXAMPLES-AND-PROGRAM-LISTINGS">
+      <title>Examples and Program Listings</title>
+      <para>A formal example, such as <xref linkend="E-SAMPLE-INSTANCE"/>,
+        has a title and is numbered. Using a CDATA section in the listing
+        avoids escaping markup characters. Callouts annotate lines of the
+        listing.</para>
+      <example id="E-SAMPLE-INSTANCE">
+        <title>Sample XML instance</title>
+        <programlisting language="xml" role="font-size-90%"
+          >&lt;Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"&gt;  <co id="CO-NAMESPACE"/>
+  &lt;cbc:ID&gt;INV-0001&lt;/cbc:ID&gt;                                               <co id="CO-IDENTIFIER"/>
+<![CDATA[  <cbc:IssueDate>2026-12-11</cbc:IssueDate>
+</Invoice>]]></programlisting>
+        <calloutlist>
+          <callout arearefs="CO-NAMESPACE">
+            <para>The document element and its namespace.</para>
+          </callout>
+          <callout arearefs="CO-IDENTIFIER">
+            <para>The identifier of the document.</para>
+          </callout>
+        </calloutlist>
+      </example>
+      <para>Command-line content is shown with
+        <literal>&lt;screen&gt;</literal>, where
+        <literal>&lt;userinput&gt;</literal> marks what is typed and
+        <literal>&lt;replaceable&gt;</literal> marks what is to be
+        substituted:</para>
+      <screen><prompt>$ </prompt><userinput>sh publish.sh -p both <replaceable>my-spec-v1.0-csd01.xml</replaceable></userinput></screen>
+    </section>
+    <section id="S-EQUATIONS">
+      <title>Equations</title>
+      <para>Equations are expressed in MathML, as in <xref
+          linkend="Q-SAMPLE-EQUATION"/>. Rendering to PDF requires an
+        XSL-FO engine that supports MathML.</para>
+      <equation id="Q-SAMPLE-EQUATION">
+        <title>Sample equation</title>
+        <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          display="block">
+          <mml:mrow>
+            <mml:msub><mml:mi>C</mml:mi><mml:mtext>t</mml:mtext></mml:msub>
+            <mml:mo>=</mml:mo>
+            <mml:mfrac><mml:mi>M</mml:mi><mml:mi>F</mml:mi></mml:mfrac>
+          </mml:mrow>
+        </mml:math>
+      </equation>
+      <para>An inline equation such as <inlineequation>
+          <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"
+            display="inline">
+            <mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup>
+          </mml:math>
+        </inlineequation> flows with the text.</para>
+    </section>
+    <section id="S-LISTS">
+      <title>Lists</title>
+      <para>A paragraph cannot contain a list, so lists are peers of
+        paragraphs:</para>
+      <itemizedlist>
+        <listitem>
+          <para>an itemized (bulleted) list item;</para>
+        </listitem>
+        <listitem>
+          <para>a list item containing a nested ordered list:</para>
+          <orderedlist numeration="loweralpha" spacing="compact">
+            <listitem><para>first</para></listitem>
+            <listitem><para>second</para></listitem>
+          </orderedlist>
+        </listitem>
+      </itemizedlist>
+      <orderedlist>
+        <listitem><para>An ordered (numbered) list item.</para></listitem>
+        <listitem><para>Another ordered list item.</para></listitem>
+      </orderedlist>
+      <para>Variable lists, used above for definitions, pair a term with
+        its description.</para>
+    </section>
+    <section id="S-ADMONITIONS-AND-QUOTATIONS">
+      <title>Admonitions and Quotations</title>
+      <note>
+        <para>A note draws attention to information without being
+          normative.</para>
+      </note>
+      <warning>
+        <para>A warning alerts the reader to a consequence of an
+          action.</para>
+      </warning>
+      <blockquote>
+        <attribution>Source of the quotation</attribution>
+        <para>A block quotation is set off from the surrounding
+          text.</para>
+      </blockquote>
+    </section>
+    <section id="S-INLINE-MARKUP-AND-LINKS">
+      <title>Inline Markup and Links</title>
+      <para>Inline markup includes <emphasis>emphasis</emphasis>,
+        <emphasis role="bold">strong emphasis</emphasis>,
+        <literal>literal text</literal>, <code>code</code>, the file name
+        <filename>publish.sh</filename>, the element name
+        <sgmltag>bibliomixed</sgmltag>, a <quote>short quotation</quote>,
+        H<subscript>2</subscript>O, E=mc<superscript>2</superscript>, a
+        footnote<footnote>
+          <para>Footnotes are numbered automatically.</para>
+        </footnote>, a <firstterm>first use of a term</firstterm>, and an
+        e-business buzzword protected from spell checking: <phrase
+          lang="none">eCommerce</phrase>.</para>
+      <para>Cross-references use <literal>&lt;xref&gt;</literal> to a
+        section (<xref linkend="S-TABLES"/>), an appendix (<xref
+          linkend="A-ACKNOWLEDGMENTS"/>) or a reference (<xref
+          linkend="xml-assoc"/>). External links use
+        <literal>&lt;ulink&gt;</literal>, whose content must equal its URL
+        (<ulink url="https://www.oasis-open.org"
+          >https://www.oasis-open.org</ulink>) unless the attribute
+        <literal>conformance="skip"</literal> is present (<ulink
+          url="https://www.oasis-open.org" conformance="skip">OASIS
+          Open</ulink>).</para>
+    </section>
+    <section id="S-CONDITIONAL-CONTENT-AND-BREAKS">
+      <title>Conditional Content and Breaks</title>
+      <para condition="oasis">This paragraph has
+        <literal>condition="oasis"</literal> and is rendered by the OASIS
+        stylesheets.</para>
+      <para condition="isosts">This paragraph has
+        <literal>condition="isosts"</literal> and is not rendered by the
+        OASIS stylesheets.</para>
+      <para>A forced line break follows here<?lb?>and the processing
+        instruction <literal>&lt;?pb?&gt;</literal> forces a page break in
+        PDF output.</para>
+    </section>
+  </section>
+
+  <section id="S-SECTION-LEVELS">
+    <title>Section Levels</title>
+    <section id="S-LEVEL-2-SECTION-TITLE">
+      <title>Level 2 Section Title</title>
+      <section id="S-LEVEL-3-SECTION-TITLE">
+        <title>Level 3 Section Title</title>
+        <section id="S-LEVEL-4-SECTION-INTRODUCTION">
+          <title>Level 4 Section Introduction</title>
+          <para>Levels 1 to 3 appear in the table of contents.</para>
+        </section>
+        <section id="S-LEVEL-4-SECTION-TITLE">
+          <title>Level 4 Section Title</title>
+          <para>This level and deeper levels do not appear in the table of
+            contents. A section with subsections cannot also contain
+            paragraphs (no &#x201c;hanging&#x201d; content).</para>
         </section>
       </section>
     </section>
   </section>
-  <section id="S-ANOTHER-SECTION">
-    <title>Another section</title>
-    <para>This document includes the following important equation::</para>
-    <equation>
-      <title>Test of MathML standalone</title>
-      <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="block" id="mml_m174">
-  <mml:mrow>
-    <mml:msub>
-      <mml:mi>C</mml:mi>
-      <mml:mtext>t</mml:mtext>
-    </mml:msub>
-    <mml:mo>=</mml:mo>
-    <mml:mfrac>
-      <mml:mi>M</mml:mi>
-      <mml:mi>F</mml:mi>
-    </mml:mfrac>
-  </mml:mrow>
-</mml:math>
-    </equation>
-    <para>This is another paragraph.</para>
-    <para>In this paragraph is an inline equation
-      <inlineequation>
-      <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline" id="mml_m174b">
-  <mml:mrow>
-    <mml:msub>
-      <mml:mi>C</mml:mi>
-      <mml:mtext>t</mml:mtext>
-    </mml:msub>
-    <mml:mo>=</mml:mo>
-    <mml:mfrac>
-      <mml:mi>M</mml:mi>
-      <mml:mi>F</mml:mi>
-    </mml:mfrac>
-  </mml:mrow>
-</mml:math>
-      </inlineequation>
-      that should be displayed.
-    </para>
-    <para>This is another paragraph.</para>
+
+  <section id="S-SAFETY-SECURITY-AND-DATA-PROTECTION-CONSIDERATIONS">
+    <title>Safety, Security, and Data Protection Considerations</title>
+    <para>{This section is REQUIRED and is the second to last numbered
+      section, before Conformance. It contains safety, security, data
+      protection and privacy considerations, or &#x201c;None&#x201d;.}</para>
   </section>
+
   <section id="S-CONFORMANCE">
     <title>Conformance</title>
-    <para>The last section contains the conformance clauses/statements.</para>
+    <para>{This section is REQUIRED and is the last numbered section. It
+      contains the numbered conformance clauses.}</para>
   </section>
-  <appendix id="A-AN-ANNEX">
-    <title>An Annex</title>
-    <para>Appendices are distinguished from sections.</para>
+
+  <appendix id="A-NOTICES">
+    <title>Notices</title>
+    <para>Copyright &#xa9; OASIS Open &year;. All Rights Reserved.</para>
+    <para>All capitalized terms in the following text have the meanings
+      assigned to them in the OASIS Intellectual Property Rights Policy
+      (the &#x201c;OASIS IPR Policy&#x201d;). The full Policy, which
+      governs the licensure of this document, may be found at the <ulink
+        url="https://www.oasis-open.org/policies-guidelines/ipr/"
+        conformance="skip">OASIS website</ulink>.</para>
+    <para>This document and translations of it may be copied and
+      furnished to others, and derivative works that comment on or
+      otherwise explain it or assist in its implementation may be
+      prepared, copied, published, and distributed, in whole or in part,
+      without restriction of any kind, provided that the above copyright
+      notice and this section are included on all such copies and
+      derivative works. However, this document itself may not be
+      modified in any way, including by removing the copyright notice or
+      references to OASIS, except as needed for the purpose of
+      developing any document or deliverable produced by an OASIS
+      Technical Committee (in which case the rules applicable to
+      copyrights, as set forth in the OASIS IPR Policy, must be
+      followed) or as required to translate it into languages other
+      than English.</para>
+    <para>The limited permissions granted above are perpetual and will
+      not be revoked by OASIS or its successors or assigns, as provided
+      in the OASIS IPR Policy.</para>
+    <para>This document and the information contained herein is provided
+      on an &#x201c;AS IS&#x201d; basis and OASIS DISCLAIMS ALL
+      WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY
+      WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE
+      ANY OWNERSHIP RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY
+      OR FITNESS FOR A PARTICULAR PURPOSE. OASIS AND ITS MEMBERS WILL NOT
+      BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL
+      DAMAGES ARISING OUT OF ANY USE OF THIS DOCUMENT OR ANY PART
+      THEREOF.</para>
+    <para>As stated in the OASIS IPR Policy, the following three
+      paragraphs apply to OASIS Standards Final Deliverable documents
+      (Committee Specifications, OASIS Standards, or Approved
+      Errata).</para>
+    <para>OASIS requests that any OASIS Party or any other party that
+      believes it has patent claims that would necessarily be infringed
+      by implementations of this OASIS Standards Final Deliverable, to
+      notify OASIS TC Administrator and provide an indication of its
+      willingness to grant patent licenses to such patent claims in a
+      manner consistent with the IPR Mode of the OASIS Technical
+      Committee that produced this deliverable.</para>
+    <para>OASIS invites any party to contact the OASIS TC Administrator
+      if it is aware of a claim of ownership of any patent claims that
+      would necessarily be infringed by implementations of this OASIS
+      Standards Final Deliverable by a patent holder that is not willing
+      to provide a license to such patent claims in a manner consistent
+      with the IPR Mode of the OASIS Technical Committee that produced
+      this OASIS Standards Final Deliverable. OASIS may include such
+      claims on its website, but disclaims any obligation to do so.</para>
+    <para>OASIS takes no position regarding the validity or scope of any
+      intellectual property or other rights that might be claimed to
+      pertain to the implementation or use of the technology described
+      in this OASIS Standards Final Deliverable or the extent to which
+      any license under such rights might or might not be available;
+      neither does it represent that it has made any effort to identify
+      any such rights. Information on OASIS&#x2019; procedures with
+      respect to rights in any document or deliverable produced by an
+      OASIS Technical Committee can be found on the OASIS website.
+      Copies of claims of rights made available for publication and any
+      assurances of licenses to be made available, or the result of an
+      attempt made to obtain a general license or permission for the use
+      of such proprietary rights by implementers or users of this OASIS
+      Standards Final Deliverable, can be obtained from the OASIS TC
+      Administrator. OASIS makes no representation that any information
+      or list of intellectual property rights will at any time be
+      complete, or that any claims in such list are, in fact, Essential
+      Claims.</para>
+    <para>The name &#x201c;OASIS&#x201d; is a trademark of OASIS, the
+      owner and developer of this document, and should be used only to
+      refer to the organization and its official outputs. OASIS welcomes
+      reference to, and implementation and use of, its documents, while
+      reserving the right to enforce its marks against misleading uses.
+      Please see <ulink
+        url="https://www.oasis-open.org/policies-guidelines/trademark/"
+        >https://www.oasis-open.org/policies-guidelines/trademark/</ulink>
+      for guidance.</para>
   </appendix>
-  <appendix role="normative" id="A-A-NORMATIVE-ANNEX">
-    <title>A Normative Annex</title>
-    <para>An annex or section with <literal>role="normative"</literal>.</para>
+
+  <appendix id="A-REFERENCES" role="normative">
+    <title>References</title>
+    <section id="S-NORMATIVE-REFERENCES">
+      <title>Normative References</title>
+      <para>The following documents are referenced in such a way that some
+        or all of their content constitutes requirements of this
+        document.</para>
+      <bibliolist>
+        <bibliomixed id="docbook"><abbrev>DocBook</abbrev>
+          <citetitle>The DocBook Document Type Version 4.5</citetitle>.
+          <releaseinfo>OASIS Committee Specification, </releaseinfo>
+          <date>1 October 2006. </date>
+          <bibliomisc>[Online]. Available: <ulink
+              url="https://docs.oasis-open.org/docbook/specs/docbook-4.5-spec.html"
+              >https://docs.oasis-open.org/docbook/specs/docbook-4.5-spec.html</ulink></bibliomisc>
+        </bibliomixed>
+        <bibliomixed id="rfc2119"><abbrev>RFC2119</abbrev>
+          <citetitle>Key Words for Use in RFCs to Indicate Requirement
+            Levels</citetitle>, <releaseinfo>BCP 14, RFC 2119,</releaseinfo>
+          <date>March 1997. </date>
+          <bibliomisc>[Online]. Available: <ulink
+              url="https://www.rfc-editor.org/info/rfc2119"
+              >https://www.rfc-editor.org/info/rfc2119</ulink></bibliomisc>
+        </bibliomixed>
+        <bibliomixed id="rfc8174"><abbrev>RFC8174</abbrev>
+          <citetitle>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key
+            Words</citetitle>, <releaseinfo>BCP 14, RFC 8174,</releaseinfo>
+          <date>May 2017. </date>
+          <bibliomisc>[Online]. Available: <ulink
+              url="https://www.rfc-editor.org/info/rfc8174"
+              >https://www.rfc-editor.org/info/rfc8174</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
+    </section>
+    <section id="S-INFORMATIVE-REFERENCES">
+      <title>Informative References</title>
+      <para>The following referenced documents are not required for the
+        application of this document but may assist the reader with regard
+        to a particular subject area.</para>
+      <bibliolist>
+        <bibliomixed id="xml-assoc"><abbrev>xml-assoc</abbrev>
+          <citetitle>Associating Style Sheets with XML documents 1.0
+            (Second Edition)</citetitle>. <releaseinfo>W3C
+            Recommendation,</releaseinfo> <date>28 October 2010.</date>
+          <bibliomisc>[Online]. Available: <ulink
+              url="https://www.w3.org/TR/xml-stylesheet/"
+              >https://www.w3.org/TR/xml-stylesheet/</ulink></bibliomisc>
+        </bibliomixed>
+      </bibliolist>
+    </section>
   </appendix>
-  <appendix role="non-normative" id="A-A-NON-NORMATIVE-ANNEX">
-    <title>A Non-normative Annex</title>
-    <para>An annex or section with <literal>role="non-normative"</literal>.</para>
+
+  <appendix id="A-ADDITIONAL-ANNEX-AS-NEEDED" role="normative">
+    <title>{Additional Annex as Needed}</title>
+    <para>An appendix with <literal>role="normative"</literal> forms an
+      integral part of this specification.</para>
   </appendix>
-  <appendix role="informative" id="A-AN-INFORMATIVE-ANNEX">
-    <title>An Informative Annex</title>
-    <para>An annex or section with <literal>role="informative"</literal>.</para>
+
+  <appendix id="A-ACKNOWLEDGMENTS" role="non-normative">
+    <title>Acknowledgments</title>
+    <section id="S-LEADERSHIP">
+      <title>Leadership</title>
+      <para>The following individuals have had significant leadership
+        positions during the development of this document:</para>
+      <itemizedlist spacing="compact">
+        <listitem><para>{Position}, {First Name Last Name},
+          {Company}</para></listitem>
+      </itemizedlist>
+    </section>
+    <section id="S-SPECIAL-THANKS">
+      <title>Special Thanks</title>
+      <para>The following individuals have made substantial contributions
+        to this document:</para>
+      <itemizedlist spacing="compact">
+        <listitem><para>{First Name Last Name}, {Company}</para></listitem>
+      </itemizedlist>
+    </section>
+    <section id="S-PARTICIPANTS">
+      <title>Participants</title>
+      <para>The following individuals were members of this committee
+        during the creation of this document:</para>
+      <itemizedlist spacing="compact">
+        <listitem><para>{First Name Last Name}, {Company}</para></listitem>
+      </itemizedlist>
+    </section>
   </appendix>
-  <appendix role="iso-normative" id="A-AN-ISO-NORMATIVE-ANNEX">
-    <title>An ISO-normative Annex</title>
-    <para>An annex or section with <literal>role="iso-normative"</literal>.</para>
-  </appendix>
-  <appendix role="iso-informative" id="A-AN-ISO-INFORMATIVE-ANNEX">
-    <title>An ISO-informative Annex</title>
-    <para>An annex or section with <literal>role="iso-informative"</literal>.</para>
-  </appendix>
-  <appendix role="non-normative" id="A-ACKNOWLEDGEMENTS">
-    <title>Acknowledgements</title>
-    <para>In a typical OASIS work product one might wish to list committee participants in a non-normative annex (markup shown above in the normative annex example) using wording along the line of &#x201c;The following individuals have participated in the creation of this specification and are
-      gratefully acknowledged:&#x201d;</para>
-    <itemizedlist spacing="compact">
-      <listitem>
-        <para>Mary Baker, Associate Member</para>
-      </listitem>
-      <listitem>
-        <para>Jane Doe, Example Corporation Member</para>
-      </listitem>
-      <listitem>
-        <para>John Able, Other Example Corporation Member</para>
-      </listitem>
-    </itemizedlist>
-    <para>Note that the itemized list uses <literal>spacing="compact"</literal> to remove the space between list items in the printed result, not the HTML result.</para>
-  </appendix>
-  <appendix id="A-REVISION-HISTORY">
-    <title>Revision History</title>
-    <para>Typically the revision history is removed from a finalized specification or note.</para>
-    <para>
-      <revhistory>
-        <revision>
-          <revnumber>X.Y</revnumber>
-          <date>DD Mmmmmm YYYY</date>
-          <authorinitials>abc</authorinitials>
-          <revremark>Details of the revision</revremark>
-        </revision>
-        <revision>
-          <revnumber>X.Y</revnumber>
-          <date>DD Mmmmmm YYYY</date>
-          <authorinitials>abc</authorinitials>
-          <revremark>Details of the revision</revremark>
-        </revision>
-      </revhistory>
-    </para>
+
+  <appendix id="A-CHANGES-FROM-PREVIOUS-VERSION" role="non-normative">
+    <title>Changes From Previous Version</title>
+    <section id="S-MAJOR-CHANGES">
+      <title>Major Changes</title>
+      <itemizedlist spacing="compact">
+        <listitem><para>{Change 1, or &#x201c;None&#x201d;}</para></listitem>
+      </itemizedlist>
+    </section>
+    <section id="S-REVISION-HISTORY">
+      <title>Revision History</title>
+      <para>
+        <revhistory>
+          <revision>
+            <revnumber>&stage;</revnumber>
+            <date>{YYYY-MM-DD}</date>
+            <revremark>{Summary of the revision}</revremark>
+          </revision>
+        </revhistory>
+      </para>
+    </section>
   </appendix>
 </article>
