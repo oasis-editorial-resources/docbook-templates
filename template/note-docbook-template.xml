@@ -329,9 +329,9 @@
       <table id="T-SAMPLE-TABLE" frame="all">
         <title>Sample table</title>
         <tgroup cols="3" colsep="1" rowsep="1">
-          <colspec colname="c1" colwidth="1*"/>
-          <colspec colname="c2" colwidth="1*" align="center"/>
-          <colspec colname="c3" colwidth="3*"/>
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+          <colspec colname="c3" colnum="3" colwidth="3*"/>
           <thead>
             <row><entry>Name</entry><entry>Count</entry><entry>Notes</entry></row>
           </thead>
@@ -347,7 +347,7 @@
       <para><xref linkend="E-SAMPLE-INSTANCE"/> is a formal example.</para>
       <example id="E-SAMPLE-INSTANCE">
         <title>Sample XML instance</title>
-        <programlisting language="xml"><![CDATA[<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+        <programlisting><![CDATA[<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
   <cbc:ID>INV-0001</cbc:ID>
 </Invoice>]]></programlisting>
       </example>

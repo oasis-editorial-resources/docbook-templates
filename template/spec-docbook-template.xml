@@ -383,10 +383,10 @@
       <table id="T-SAMPLE-TABLE" frame="all" role="font-size-90%">
         <title>Sample table</title>
         <tgroup cols="4" colsep="1" rowsep="1">
-          <colspec colname="c1" colwidth="2*"/>
-          <colspec colname="c2" colwidth="1*" align="center"/>
-          <colspec colname="c3" colwidth="1*" align="center"/>
-          <colspec colname="c4" colwidth="3*"/>
+          <colspec colname="c1" colnum="1" colwidth="2*"/>
+          <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+          <colspec colname="c3" colnum="3" colwidth="1*" align="center"/>
+          <colspec colname="c4" colnum="4" colwidth="3*"/>
           <thead>
             <row>
               <entry morerows="1" valign="bottom">Name</entry>
@@ -426,23 +426,16 @@
       <title>Examples and Program Listings</title>
       <para>A formal example, such as <xref linkend="E-SAMPLE-INSTANCE"/>,
         has a title and is numbered. Using a CDATA section in the listing
-        avoids escaping markup characters. Callouts annotate lines of the
-        listing.</para>
+        avoids escaping markup characters. Plain-text markers in the
+        listing can be explained after it.</para>
       <example id="E-SAMPLE-INSTANCE">
         <title>Sample XML instance</title>
-        <programlisting language="xml" role="font-size-90%"
-          >&lt;Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"&gt;  <co id="CO-NAMESPACE"/>
-  &lt;cbc:ID&gt;INV-0001&lt;/cbc:ID&gt;                                               <co id="CO-IDENTIFIER"/>
-<![CDATA[  <cbc:IssueDate>2026-12-11</cbc:IssueDate>
+        <programlisting role="font-size-90%"><![CDATA[<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">  (1)
+  <cbc:ID>INV-0001</cbc:ID>                                               (2)
+  <cbc:IssueDate>2026-12-11</cbc:IssueDate>
 </Invoice>]]></programlisting>
-        <calloutlist>
-          <callout arearefs="CO-NAMESPACE">
-            <para>The document element and its namespace.</para>
-          </callout>
-          <callout arearefs="CO-IDENTIFIER">
-            <para>The identifier of the document.</para>
-          </callout>
-        </calloutlist>
+        <para>(1) The document element and its namespace.</para>
+        <para>(2) The identifier of the document.</para>
       </example>
       <para>Command-line content is shown with
         <literal>&lt;screen&gt;</literal>, where

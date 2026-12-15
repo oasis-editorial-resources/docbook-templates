@@ -141,9 +141,11 @@ The script exits with a non-zero status when the job fails. It retrieves whateve
       run: sh realta-publish.sh -o results my-spec-v1.0-csd01.xml
 ```
 
-### Online publishing service
+### Online publishing service subscription
 
 [Réalta Online Publishing Solutions Inc.](https://RealtaOnline.com) of Ireland offers OASIS Technical Committees no-charge access to its OASIS document publishing service for TC publications. The service produces the OASIS layouts in HTML and A4 PDF and, if needed, the ISO/IEC Directives Part 2 layout in A4 PDF by way of NISO STS distilled from the DocBook (see the UBL techniques above). Contact [support@realtaonline.com](mailto:support@realtaonline.com) to describe your committee's requirement and obtain credentials and API details.
+
+The output files in the [template/](template/) directory are produced by this online service.
 
 ## Authoring notes
 

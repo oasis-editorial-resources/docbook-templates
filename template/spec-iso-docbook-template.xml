@@ -176,7 +176,7 @@
     <releaseinfo role="comm-ref">ISO/IEC JTC 1</releaseinfo>
     <releaseinfo role="secretariat">{ANSI}</releaseinfo>
     <releaseinfo role="ics">{35.240.63}</releaseinfo>
-    <releaseinfo role="page-count">{x}</releaseinfo>
+    <releaseinfo role="page-count">x</releaseinfo>
     <copyright condition="sts">
       <year>&isoyear;</year>
       <holder>ISO/IEC</holder>
